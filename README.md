@@ -115,6 +115,9 @@ flake8 src tests              # style check
 | GET | `/api/v1/status` | API version and status |
 | GET | `/api/v1/info` | Service information |
 | POST | `/api/v1/echo` | Echo JSON body (integration testing) |
+| GET | `/api/v1/repositories` | List all Noble Savage Global repositories |
+| GET | `/api/v1/repositories?category=<cat>` | Filter repositories by category (`platform`, `intelligence`, `infrastructure`, `legal-finance`) |
+| GET | `/api/v1/repositories/<name>` | Get a single repository by its short name |
 
 ---
 
