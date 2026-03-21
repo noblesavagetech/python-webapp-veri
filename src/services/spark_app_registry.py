@@ -42,7 +42,7 @@ class SparkApp:
     spark_url: Optional[str] = None
 
     def to_dict(self) -> dict:
-        """Return a JSON-serialisable dictionary."""
+        """Return a JSON-serializable dictionary."""
         return {
             "name": self.name,
             "description": self.description,

@@ -1,10 +1,13 @@
 """Application configuration loaded from environment variables."""
 
+import logging
 import os
 
 from dotenv import load_dotenv
 
 load_dotenv()
+
+logger = logging.getLogger(__name__)
 
 
 class Config:
@@ -32,6 +35,14 @@ class ProductionConfig(Config):
     """Production-specific configuration."""
 
     DEBUG = False
+
+    def __init__(self) -> None:
+        super().__init__()
+        if self.SECRET_KEY == "dev-secret-key":
+            logger.warning(
+                "SECRET_KEY is set to the insecure default; "
+                "set the SECRET_KEY environment variable in production."
+            )
 
 
 class TestingConfig(Config):
